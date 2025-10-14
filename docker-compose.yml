@@ -32,8 +32,8 @@ services:
     image: dpage/pgadmin4
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com #only needed for logon so no need to change
-      PGADMIN_DEFAULT_PASSWORD: admin #change
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
     ports:
       - "8880:80"
     networks:
