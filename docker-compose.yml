@@ -1,0 +1,46 @@
+services:
+  chutt_web:
+    container_name: chutt_web
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8001:8000"
+    depends_on:
+      - chutt_db
+    networks:
+    #mbola mila atao hoe external ny network
+      - chutt_api_network
+
+  chutt_db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: chutt_db
+    restart: always
+    ports:
+      - "5456:5432"
+    environment:
+      POSTGIS: ${DB_NAME}
+      POSTGIS_USER: ${DB_USER}
+      POSTGIS_PASSWORD: ${DB_PASSWORD}
+    env_file:
+      - .env
+
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com #only needed for logon so no need to change
+      PGADMIN_DEFAULT_PASSWORD: admin #change
+    ports:
+      - "8880:80"
+    networks:
+      - chutt_api_network
+    depends_on:
+      - chutt_db
+
+networks:
+  chutt_api_network:
+    external: true
