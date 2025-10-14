@@ -2,7 +2,7 @@ services:
   chutt_web:
     container_name: chutt_web
     build: .
-    command: python manage.py runserver 0.0.0.0:8000
+    command: bash -c 'pip install -r requirements.txt && python manage.py runserver 0.0.0.0:8000'
     volumes:
       - .:/code
     ports:
