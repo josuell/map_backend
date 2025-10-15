@@ -1,0 +1,43 @@
+services:
+  chutt_web:
+    container_name: chutt_web
+    build: .
+    command: bash -c 'pip install -r requirements.txt && python manage.py runserver 0.0.0.0:8000'
+    volumes:
+      - .:/code
+    ports:
+      - "8002:8000"
+    depends_on:
+      - chutt_db
+    networks:
+    #mbola mila atao hoe external ny network
+      - chutt_api_network
+
+  chutt_db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: chutt_db
+    restart: always
+    ports:
+      - "5456:5432"
+    environment:
+      POSTGRES: db_name 
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8881:80"
+    networks:
+      - chutt_api_network
+    depends_on:
+      - chutt_db
+
+networks:
+  chutt_api_network:
+    external: true
