@@ -2,11 +2,11 @@ services:
   chutt_web:
     container_name: chutt_web
     build: .
-    command: python manage.py runserver 0.0.0.0:8000
+    command: bash -c 'pip install -r requirements.txt && python manage.py runserver 0.0.0.0:8000'
     volumes:
-      - .:/app
+      - .:/code
     ports:
-      - "8001:8000"
+      - "8002:8000"
     depends_on:
       - chutt_db
     networks:
@@ -20,22 +20,21 @@ services:
     ports:
       - "5456:5432"
     environment:
-      POSTGIS: ${DB_NAME}
-      POSTGIS_USER: ${DB_USER}
-      POSTGIS_PASSWORD: ${DB_PASSWORD}
-    env_file:
-      - .env
-
+      POSTGRES_DB: chutt_db 
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    networks:
+      - chutt_api_network
 
   pgadmin:
     container_name: pgadmin
     image: dpage/pgadmin4
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com #only needed for logon so no need to change
-      PGADMIN_DEFAULT_PASSWORD: admin #change
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
     ports:
-      - "8880:80"
+      - "8881:80"
     networks:
       - chutt_api_network
     depends_on:
@@ -43,4 +42,4 @@ services:
 
 networks:
   chutt_api_network:
-    external: true
+    driver: bridge
