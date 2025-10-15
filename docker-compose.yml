@@ -20,9 +20,11 @@ services:
     ports:
       - "5456:5432"
     environment:
-      POSTGRES: db_name 
+      POSTGRES_DB: chutt_db 
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
+    networks:
+      - chutt_api_network
 
   pgadmin:
     container_name: pgadmin
@@ -40,4 +42,4 @@ services:
 
 networks:
   chutt_api_network:
-    external: true
+    driver: bridge
