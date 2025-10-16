@@ -1,6 +1,5 @@
 from django.urls import path, include
 from rest_framework import routers
-from api.views import BatiSansResidentielsViewSet
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularSwaggerView,
@@ -8,7 +7,7 @@ from drf_spectacular.views import (
 )
 
 router = routers.DefaultRouter()
-router.register(r'bati-sans-residentiels', BatiSansResidentielsViewSet)
+
 
 urlpatterns = [
     path('api/', include(router.urls)),
