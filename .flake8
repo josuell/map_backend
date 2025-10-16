@@ -1,5 +1,5 @@
 [flake8]
 ; E501 : line too long
-ignore = D203, E501
+ignore = D203, E501, W292
 exclude = .git,__pycache__,docs/source/conf.py,old,build,dist, venv, virtual_env
 max-complexity = 10
