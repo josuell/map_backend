@@ -2,7 +2,7 @@ from django.contrib.gis.db import models as geomodels
 from django.db import models
 
 
-class BatiSansResidentiels(models.Model):
+class BatiSansResidentielsModel(models.Model):
     """Modèle généré automatiquement à partir de la couche bati_sans_residentiels__ffo dans bati.gpkg"""
     fid = models.IntegerField(null=True, blank=True, db_column='fid')
     geom = geomodels.MultiPolygonField(srid=4326, null=True, blank=True, db_column='geom')
@@ -178,9 +178,6 @@ class BatiSansResidentiels(models.Model):
     foncier_zone_version = models.TextField(null=True, blank=True, db_column='foncier_zone_version')
     foncier_zone_lien_source = models.TextField(null=True, blank=True, db_column='foncier_zone_lien_source')
     foncier_zone_autre_info = models.TextField(null=True, blank=True, db_column='foncier_zone_autre_info')
-
-    def __str__(self):
-        return f"{self.pk}"
 
     class Meta:
         managed = False
