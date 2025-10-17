@@ -3,23 +3,23 @@ from django.shortcuts import render
 from api.models import bati_marseille
 from vectortiles import VectorLayer
 
+
 class BatiMarseillesLayer(VectorLayer):
     id = "bati_marseille_layer"
     model = bati_marseille
-    geometry_field = "geom" 
+    geometry_field = "geom"
     tile_fields = ('id', 'usage_principal_bdnb_open')
     srid = 2154
+
 
 class BatiMarseillesMVTView(MVTView):
     """
     Vue MVT pour les bâtiments de Marseille.
-    
     Endpoints:
         GET /api/tiles/batiments/{z}/{x}/{y}.pbf
-        
     """
     layer_classes = [BatiMarseillesLayer]
-    
+
 
 def mvt_viewer(request):
     """
