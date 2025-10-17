@@ -314,7 +314,7 @@
             document.getElementById('loading').classList.remove('active');
             
             // Ajouter la source MVT
-            map.addSource('batiments', {
+            map.addSource('bati_marseille_layer', {
                 type: 'vector',
                 tiles: [currentTileUrl],
                 minzoom: 0,
@@ -325,8 +325,8 @@
             map.addLayer({
                 'id': 'batiments-fill',
                 'type': 'fill',
-                'source': 'batiments',
-                'source-layer': 'batiments',
+                'source': 'bati_marseille_layer',
+                'source-layer': 'bati_marseille_layer',
                 'paint': {
                     'fill-color': [
                         'case',
@@ -347,8 +347,8 @@
             map.addLayer({
                 'id': 'batiments-line',
                 'type': 'line',
-                'source': 'batiments',
-                'source-layer': 'batiments',
+                'source': 'bati_marseille_layer',
+                'source-layer': 'bati_marseille_layer',
                 'paint': {
                     'line-color': '#088',
                     'line-width': 2
@@ -397,7 +397,7 @@
                     document.getElementById('feature-info').innerHTML = `
                         <strong>Bâtiment sélectionné</strong><br>
                         ${props.nom ? 'Nom: ' + props.nom + '<br>' : ''}
-                        ${props.surface ? 'Surface: ' + parseFloat(props.surface).toFixed(2) + ' m²' : 'Surface: N/A'}
+                        ${props.usage_principal_bdnb_open ? 'Surface: ' + parseFloat(props.usage_principal_bdnb_open).toFixed(2) + ' m²' : 'Surface: N/A'}
                     `;
                     
                     // Créer un popup
@@ -405,7 +405,7 @@
                         .setLngLat(e.lngLat)
                         .setHTML(`
                             <strong>${props.nom || 'Bâtiment'}</strong><br>
-                            <strong>Surface:</strong> ${props.surface ? parseFloat(props.surface).toFixed(2) + ' m²' : 'N/A'}<br>
+                            <strong>Surface:</strong> ${props.usage_principal_bdnb_open ? parseFloat(props.usage_principal_bdnb_open).toFixed(2) + ' m²' : 'N/A'}<br>
                             ${props.id ? '<strong>ID:</strong> ' + props.id : ''}
                         `)
                         .addTo(map);

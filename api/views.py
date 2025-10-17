@@ -1,7 +1,14 @@
 from vectortiles.views import MVTView
 from django.shortcuts import render
 from api.models import bati_marseille
-from django.views.generic import ListView
+from vectortiles import VectorLayer
+
+class BatiMarseillesLayer(VectorLayer):
+    id = "bati_marseille_layer"
+    model = bati_marseille
+    geometry_field = "geom" 
+    tile_fields = ('id', 'usage_principal_bdnb_open')
+    srid = 2154
 
 class BatiMarseillesMVTView(MVTView):
     """
@@ -10,22 +17,9 @@ class BatiMarseillesMVTView(MVTView):
     Endpoints:
         GET /api/tiles/batiments/{z}/{x}/{y}.pbf
         
-    Query Parameters:
-        - min_surface: Filtrer par surface minimale
-        - type: Filtrer par type de bâtiment
     """
-    model = bati_marseille
-    vector_tile_layer_name = "batiments"
-    vector_tile_content_type = "application/x-protobuf"
-    vector_tile_geom_name = "geom"
-    def get_queryset(self):
-        return self.model.objects.all()
+    layer_classes = [BatiMarseillesLayer]
     
-    
-        
-   
-    
-
 
 def mvt_viewer(request):
     """
