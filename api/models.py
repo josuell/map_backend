@@ -240,7 +240,7 @@ class bati_marseille(models.Model):
     rpls_s_log_hab = models.FloatField(null=True, blank=True)
     rpls_type_construction = models.CharField(max_length=1024, null=True, blank=True)
     usage_principal_bdnb_open = models.CharField(max_length=1024, null=True, blank=True)
-    geom = models.MultiPolygonField(srid=2154, null=True, blank=True)
+    geom = models.GeometryField(srid=2154, null=True, blank=True)
 
 
 # Auto-generated `LayerMapping` dictionary for bati_marseille model

@@ -5,12 +5,13 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
     SpectacularRedocView,
 )
+from api import urls as api_urls
 
 router = routers.DefaultRouter()
 
 
 urlpatterns = [
-    path('api/', include(router.urls)),
+    path('api/', include(api_urls)),
 
     # Schéma OpenAPI
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
