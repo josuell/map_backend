@@ -2,6 +2,7 @@ from django.contrib.gis.db import models
 
 
 class bati_marseille(models.Model):
+    id = models.AutoField(primary_key=True)
     batiment_groupe_id = models.CharField(max_length=22, null=True, blank=True)
     code_departement_insee = models.CharField(max_length=2, null=True, blank=True)
     s_geom_groupe = models.IntegerField(null=True, blank=True)
@@ -240,7 +241,10 @@ class bati_marseille(models.Model):
     rpls_s_log_hab = models.FloatField(null=True, blank=True)
     rpls_type_construction = models.CharField(max_length=1024, null=True, blank=True)
     usage_principal_bdnb_open = models.CharField(max_length=1024, null=True, blank=True)
-    geom = models.MultiPolygonField(srid=2154, null=True, blank=True)
+    geom = models.GeometryField(srid=2154, null=True, blank=True)
+
+    class Meta:
+        db_table = 'api_bati_marseille'
 
 
 # Auto-generated `LayerMapping` dictionary for bati_marseille model
