@@ -12,13 +12,21 @@ class BatiMarseillesLayer(VectorLayer):
     srid = 2154
 
 
+class GroundGrip(VectorLayer):
+    id = "ground_grip_layer"
+    queryset = bati_marseille.objects.filter(fiabilite_emprise_sol='BONNE')
+    geometry_field = "geom"
+    tile_fields = ('id', 'usage_principal_bdnb_open', 'fiabilite_emprise_sol')
+    srid = 2154
+
+
 class BatiMarseillesMVTView(MVTView):
     """
     Vue MVT pour les bâtiments de Marseille.
     Endpoints:
         GET /api/tiles/batiments/{z}/{x}/{y}.pbf
     """
-    layer_classes = [BatiMarseillesLayer]
+    layer_classes = [BatiMarseillesLayer, GroundGrip]
 
 
 def mvt_viewer(request):
