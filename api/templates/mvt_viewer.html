@@ -320,13 +320,19 @@
                 minzoom: 0,
                 maxzoom: 18
             });
+            map.addSource('ground_grip_layer', {
+                type: 'vector',
+                tiles: [currentTileUrl],
+                minzoom: 0,
+                maxzoom: 18
+            });
 
             // Couche de remplissage
             map.addLayer({
                 'id': 'batiments-fill',
                 'type': 'fill',
-                'source': 'bati_marseille_layer',
-                'source-layer': 'bati_marseille_layer',
+                'source': 'ground_grip_layer',
+                'source-layer': 'ground_grip_layer',
                 'paint': {
                     'fill-color': [
                         'case',
@@ -345,6 +351,38 @@
 
             // Couche de contour
             map.addLayer({
+                'id': 'ground-line',
+                'type': 'line',
+                'source': 'ground_grip_layer',
+                'source-layer': 'ground_grip_layer',
+                'paint': {
+                    'line-color': '#088',
+                    'line-width': 2
+                }
+            });
+
+            map.addLayer({
+                'id': 'ground-grip-fill',
+                'type': 'fill',
+                'source': 'ground_grip_layer',
+                'source-layer': 'ground_grip_layer',
+                'paint': {
+                    'fill-color': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        '#8a0623ff',
+                        'rgba(204, 158, 6, 1)'
+                    ],
+                    'fill-opacity': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        0.6,
+                        0.4
+                    ]
+                }
+            });
+
+            map.addLayer({
                 'id': 'batiments-line',
                 'type': 'line',
                 'source': 'bati_marseille_layer',
@@ -354,6 +392,28 @@
                     'line-width': 2
                 }
             });
+
+            map.addLayer({
+                'id': 'ground-grip-fill',
+                'type': 'fill',
+                'source': 'bati_marseille_layer',
+                'source-layer': 'bati_marseille_layer',
+                'paint': {
+                    'fill-color': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        '#088',
+                        '#088'
+                    ],
+                    'fill-opacity': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        0.6,
+                        0.4
+                    ]
+                }
+            });
+
 
             // Gestion du survol
             map.on('mousemove', 'batiments-fill', (e) => {
