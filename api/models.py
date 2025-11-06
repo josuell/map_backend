@@ -244,7 +244,6 @@ class bati_marseille(models.Model):
     zone_inondable = models.BooleanField(default=False)
     geom = models.GeometryField(srid=2154, null=True, blank=True)
 
-
     class Meta:
         db_table = 'api_bati_marseille'
 
@@ -489,6 +488,6 @@ bati_marseille_mapping = {
     'rpls_s_log_hab': 'rpls_s_log_hab',
     'rpls_type_construction': 'rpls_type_construction',
     'usage_principal_bdnb_open': 'usage_principal_bdnb_open',
-    'zone_inondable':'zone_inondable',
+    'zone_inondable': 'zone_inondable',
     'geom': 'MULTIPOLYGON',
 }
