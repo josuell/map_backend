@@ -8,7 +8,7 @@ class BatiMarseillesLayer(VectorLayer):
     id = "bati_marseille_layer"
     model = bati_marseille
     geometry_field = "geom"
-    tile_fields = ('id', 'usage_principal_bdnb_open')
+    tile_fields = ('id', 'usage_principal_bdnb_open', 'argiles_alea', 'zone_inondable')
     srid = 2154
 
 

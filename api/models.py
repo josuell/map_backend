@@ -241,6 +241,7 @@ class bati_marseille(models.Model):
     rpls_s_log_hab = models.FloatField(null=True, blank=True)
     rpls_type_construction = models.CharField(max_length=1024, null=True, blank=True)
     usage_principal_bdnb_open = models.CharField(max_length=1024, null=True, blank=True)
+    zone_inondable = models.BooleanField(default=False)
     geom = models.GeometryField(srid=2154, null=True, blank=True)
 
     class Meta:
@@ -487,5 +488,6 @@ bati_marseille_mapping = {
     'rpls_s_log_hab': 'rpls_s_log_hab',
     'rpls_type_construction': 'rpls_type_construction',
     'usage_principal_bdnb_open': 'usage_principal_bdnb_open',
+    'zone_inondable': 'zone_inondable',
     'geom': 'MULTIPOLYGON',
 }
