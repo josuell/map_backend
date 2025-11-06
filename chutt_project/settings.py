@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'api',
     'drf_spectacular',
+    'chuttable_crud'
 ]
 
 MIDDLEWARE = [
