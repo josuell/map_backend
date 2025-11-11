@@ -248,7 +248,7 @@ class bati_marseille(models.Model):
         db_table = 'api_bati_marseille'
 
 
-# Auto-generated `LayerMapping` dictionary for bati_marseille model
+# Auto_generated `LayerMapping` dictionary for bati_marseille model
 bati_marseille_mapping = {
     'batiment_groupe_id': 'batiment_groupe_id',
     'code_departement_insee': 'code_departement_insee',
@@ -490,4 +490,36 @@ bati_marseille_mapping = {
     'usage_principal_bdnb_open': 'usage_principal_bdnb_open',
     'zone_inondable': 'zone_inondable',
     'geom': 'MULTIPOLYGON',
+}
+
+class bati_overpass(models.Model):
+    id = models.CharField(max_length=255, blank=True, primary_key=True)
+    sncf_stop_name = models.CharField(max_length=255, null=True, blank=True)
+    access = models.CharField(max_length=255, null=True, blank=True)
+    addr_city = models.CharField(max_length=255, null=True, blank=True)
+    addr_city_oc = models.CharField(max_length=255, null=True, blank=True)
+    geom = models.GeometryField(srid=4326)
+    healthcare = models.CharField(max_length=255, null=True, blank=True)
+    school_fr = models.CharField(max_length=255, null=True, blank=True)
+    shop = models.CharField(max_length=255, null=True, blank=True)
+    building = models.CharField(max_length=255, null=True, blank=True)
+    building_levels = models.CharField(max_length=255, null=True, blank=True)
+    public_transport = models.CharField(max_length=255, null=True, blank=True)
+    amenity = models.CharField(max_length=255, null=True, blank=True)
+
+# Auto_generated `LayerMapping` dictionary for bati_overpass model
+bati_overpass_mapping = {
+    'id': 'id',
+    'sncf_stop_name': 'SNCF:stop_name',
+    'access': 'access',
+    'addr_city': 'addr:city',
+    'addr_city_oc': 'addr:city:oc',
+    'geom': 'geometry',
+    'amenity': 'amenity',
+    'healthcare': 'healthcare',
+    'school_fr': 'school:FR',
+    'shop': 'shop',
+    'building': 'building',
+    'building_levels': 'building:levels',
+    'public_transport': 'public_transport',
 }
