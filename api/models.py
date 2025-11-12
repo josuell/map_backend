@@ -507,6 +507,9 @@ class bati_overpass(models.Model):
     public_transport = models.CharField(max_length=255, null=True, blank=True)
     amenity = models.CharField(max_length=255, null=True, blank=True)
 
+    class Meta:
+        db_table = 'api_bati_overpass'
+
 # Auto_generated `LayerMapping` dictionary for bati_overpass model
 bati_overpass_mapping = {
     'id': 'id',

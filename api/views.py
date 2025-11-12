@@ -1,6 +1,6 @@
 from vectortiles.views import MVTView
 from django.shortcuts import render
-from api.models import bati_marseille
+from api.models import bati_marseille, bati_overpass
 from vectortiles import VectorLayer
 
 
@@ -19,6 +19,13 @@ class GroundGrip(VectorLayer):
     tile_fields = ('id', 'usage_principal_bdnb_open', 'fiabilite_emprise_sol')
     srid = 2154
 
+class BatiOverpass(VectorLayer):
+    id = "bati_overpass_layer"
+    model= bati_overpass
+    geometry_field = "geom"
+    tile_fields = ('id', 'amenity', 'public_transport', 'building', 'building_levels')
+    srid = 2154
+
 
 class BatiMarseillesMVTView(MVTView):
     """
@@ -27,6 +34,15 @@ class BatiMarseillesMVTView(MVTView):
         GET /api/tiles/batiments/{z}/{x}/{y}.pbf
     """
     layer_classes = [BatiMarseillesLayer, GroundGrip]
+
+
+class BatiOverpassMVTView(MVTView):
+    """
+    Vue MVT pour les bâtiments Overpass.
+    Endpoints:
+        GET /api/tiles/batiments/overpass/{z}/{x}/{y}.pbf
+    """
+    layer_classes = [BatiOverpass]
 
 
 def mvt_viewer(request):
