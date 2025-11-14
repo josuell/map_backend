@@ -334,68 +334,27 @@
                 minzoom: 0,
                 maxzoom: 18
             });
-            map.addLayer({
-                'id': 'batiments-overpass-fill',
-                'type': 'fill',
-                'source': 'bati_overpass_layer',
-                'source-layer': 'bati_overpass_layer',
-                'paint': {
-                    'fill-color': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        '#690f0fff',
-                        'rgba(230, 16, 105, 1)'
-                    ],
-                    'fill-opacity': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        0.6,
-                        0.4
-                    ]
-                }
+            map.addSource('bati_schools_layer', {
+                type: 'vector',
+                tiles: [overpassTileUrl],
+                minzoom: 0,
+                maxzoom: 18
             });
+            map.addSource('bati_healthcare_layer', {
+                type: 'vector',
+                tiles: [overpassTileUrl],
+                minzoom: 0,
+                maxzoom: 18
+            });
+            
 
-            // Couche de contour
-            map.addLayer({
-                'id': 'overpass-line',
-                'type': 'line',
-                'source': 'bati_overpass_layer',
-                'source-layer': 'bati_overpass_layer',
-                'paint': {
-                    'line-color': 'rgba(136, 0, 0, 1)',
-                    'line-width': 2
-                }
-            });
-            // Couche de remplissage
-            map.addLayer({
-                'id': 'batiments-fill',
-                'type': 'fill',
-                'source': 'ground_grip_layer',
-                'source-layer': 'ground_grip_layer',
-                'paint': {
-                    'fill-color': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        '#FFC107',
-                        '#088'
-                    ],
-                    'fill-opacity': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        0.6,
-                        0.4
-                    ]
-                }
-            });
-
-            // Couche de contour
             map.addLayer({
                 'id': 'ground-line',
                 'type': 'line',
-                'source': 'ground_grip_layer',
-                'source-layer': 'ground_grip_layer',
+                'source': 'bati_schools_layer',
+                'source-layer': 'bati_schools_layer',
                 'paint': {
-                    'line-color': '#088',
+                    'line-color': 'rgba(192, 148, 25, 1)',
                     'line-width': 2
                 }
             });
@@ -403,13 +362,13 @@
             map.addLayer({
                 'id': 'ground-grip-fill',
                 'type': 'fill',
-                'source': 'ground_grip_layer',
-                'source-layer': 'ground_grip_layer',
+                'source': 'bati_schools_layer',
+                'source-layer': 'bati_schools_layer',
                 'paint': {
                     'fill-color': [
                         'case',
                         ['boolean', ['feature-state', 'hover'], false],
-                        '#8a0623ff',
+                        '#8a5506ff',
                         'rgba(204, 158, 6, 1)'
                     ],
                     'fill-opacity': [
