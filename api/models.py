@@ -492,6 +492,7 @@ bati_marseille_mapping = {
     'geom': 'MULTIPOLYGON',
 }
 
+
 class bati_overpass(models.Model):
     full_id = models.CharField(max_length=255, blank=True, primary_key=True)
     addr_city = models.CharField(max_length=255, null=True, blank=True)
@@ -499,8 +500,10 @@ class bati_overpass(models.Model):
     school_fr = models.CharField(max_length=255, null=True, blank=True)
     amenity = models.CharField(max_length=255, null=True, blank=True)
     geom = models.MultiPolygonField(srid=2154)
+
     class Meta:
         db_table = 'api_bati_overpass'
+
 
 # Auto_generated `LayerMapping` dictionary for bati_overpass model
 bati_overpass_mapping = {
