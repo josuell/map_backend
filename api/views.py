@@ -1,6 +1,6 @@
 from vectortiles.views import MVTView
 from django.shortcuts import render
-from api.models import bati_marseille
+from api.models import bati_marseille, bati_overpass
 from vectortiles import VectorLayer
 
 
@@ -20,6 +20,30 @@ class GroundGrip(VectorLayer):
     srid = 2154
 
 
+class BatiOverpass(VectorLayer):
+    id = "bati_overpass_layer"
+    geometry_field = "geom"
+    model = bati_overpass
+    tile_fields = ('full_id', 'amenity')
+    srid = 2154
+
+
+class BatiSchools(VectorLayer):
+    id = "bati_schools_layer"
+    geometry_field = "geom"
+    queryset = bati_overpass.objects.filter(amenity='school')
+    tile_fields = ('full_id', 'amenity')
+    srid = 2154
+
+
+class BatiHealthcare(VectorLayer):
+    id = "bati_healthcare_layer"
+    geometry_field = "geom"
+    queryset = bati_overpass.objects.filter(amenity__in=['hospital', 'clinic', 'doctors', 'pharmacy'])
+    tile_fields = ('full_id', 'amenity')
+    srid = 2154
+
+
 class BatiMarseillesMVTView(MVTView):
     """
     Vue MVT pour les bâtiments de Marseille.
@@ -27,6 +51,15 @@ class BatiMarseillesMVTView(MVTView):
         GET /api/tiles/batiments/{z}/{x}/{y}.pbf
     """
     layer_classes = [BatiMarseillesLayer, GroundGrip]
+
+
+class BatiOverpassMVTView(MVTView):
+    """
+    Vue MVT pour les bâtiments Overpass.
+    Endpoints:
+        GET /api/tiles/batiments/overpass/{z}/{x}/{y}.pbf
+    """
+    layer_classes = [BatiOverpass, BatiSchools, BatiHealthcare]
 
 
 def mvt_viewer(request):
