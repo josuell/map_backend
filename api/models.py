@@ -493,36 +493,20 @@ bati_marseille_mapping = {
 }
 
 class bati_overpass(models.Model):
-    id = models.CharField(max_length=255, blank=True, primary_key=True)
-    sncf_stop_name = models.CharField(max_length=255, null=True, blank=True)
-    access = models.CharField(max_length=255, null=True, blank=True)
+    full_id = models.CharField(max_length=255, blank=True, primary_key=True)
     addr_city = models.CharField(max_length=255, null=True, blank=True)
-    addr_city_oc = models.CharField(max_length=255, null=True, blank=True)
     geom = models.GeometryField(srid=4326)
-    healthcare = models.CharField(max_length=255, null=True, blank=True)
     school_fr = models.CharField(max_length=255, null=True, blank=True)
-    shop = models.CharField(max_length=255, null=True, blank=True)
-    building = models.CharField(max_length=255, null=True, blank=True)
-    building_levels = models.CharField(max_length=255, null=True, blank=True)
-    public_transport = models.CharField(max_length=255, null=True, blank=True)
     amenity = models.CharField(max_length=255, null=True, blank=True)
-
+    geom = models.MultiPolygonField(srid=2154)
     class Meta:
         db_table = 'api_bati_overpass'
 
 # Auto_generated `LayerMapping` dictionary for bati_overpass model
 bati_overpass_mapping = {
-    'id': 'id',
-    'sncf_stop_name': 'SNCF:stop_name',
-    'access': 'access',
+    'full_id': 'full_id',
     'addr_city': 'addr:city',
-    'addr_city_oc': 'addr:city:oc',
-    'geom': 'geometry',
+    'geom': 'MULTIPOLYGON',
     'amenity': 'amenity',
-    'healthcare': 'healthcare',
-    'school_fr': 'school:FR',
-    'shop': 'shop',
-    'building': 'building',
-    'building_levels': 'building:levels',
-    'public_transport': 'public_transport',
+    'school_fr': 'school:FR'
 }

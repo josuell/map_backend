@@ -2,6 +2,9 @@ from vectortiles.views import MVTView
 from django.shortcuts import render
 from api.models import bati_marseille, bati_overpass
 from vectortiles import VectorLayer
+from django.contrib.gis.measure import D
+from django.contrib.gis.db.models import Union
+from django.contrib.gis.db.models.functions import Transform
 
 
 class BatiMarseillesLayer(VectorLayer):
@@ -21,9 +24,9 @@ class GroundGrip(VectorLayer):
 
 class BatiOverpass(VectorLayer):
     id = "bati_overpass_layer"
-    model= bati_overpass
     geometry_field = "geom"
-    tile_fields = ('id', 'amenity', 'public_transport', 'building', 'building_levels')
+    model = bati_overpass
+    tile_fields = ('id', 'amenity')
     srid = 2154
 
 
@@ -43,6 +46,41 @@ class BatiOverpassMVTView(MVTView):
         GET /api/tiles/batiments/overpass/{z}/{x}/{y}.pbf
     """
     layer_classes = [BatiOverpass]
+
+
+class BatiNearSchool(VectorLayer):
+    id = "bati_near_school_layer"
+    model = bati_marseille
+    geometry_field = "geom"
+    tile_fields = ('id', 'usage_principal_bdnb_open', 'fiabilite_emprise_sol')
+    srid = 2154
+
+    def get_queryset(self):
+        # On sélectionne les écoles dans BatiOverpass
+        ecoles = bati_overpass.objects.all()
+        
+        if not ecoles.exists():
+            return bati_marseille.objects.none()
+
+        # On regroupe toutes les géométries des écoles en une seule (pour optimiser la requête)
+        union_geom = ecoles.aggregate(geom_union=Union("geom"))["geom_union"]
+        if not union_geom:
+            return bati_marseille.objects.none()
+
+        # On filtre les bâtiments dans un rayon de 1.5 km autour de ces écoles
+        queryset = bati_marseille.objects.filter(
+            geom__dwithin=(union_geom, D(km=0.1))
+        )
+        print(f"Found {queryset.count()} buildings near schools.")
+        return queryset
+
+class BatiNearSchoolMVTView(MVTView):
+    """
+    Vue MVT pour les bâtiments Overpass.
+    Endpoints:
+        GET /api/tiles/batiments/near-school/{z}/{x}/{y}.pbf
+    """
+    layer_classes = [BatiNearSchool]
 
 
 def mvt_viewer(request):
