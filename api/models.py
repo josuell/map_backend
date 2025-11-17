@@ -241,7 +241,6 @@ class bati_marseille(models.Model):
     rpls_s_log_hab = models.FloatField(null=True, blank=True)
     rpls_type_construction = models.CharField(max_length=1024, null=True, blank=True)
     usage_principal_bdnb_open = models.CharField(max_length=1024, null=True, blank=True)
-    zone_inondable = models.BooleanField(default=False)
     geom = models.GeometryField(srid=2154, null=True, blank=True)
 
     class Meta:
@@ -488,7 +487,6 @@ bati_marseille_mapping = {
     'rpls_s_log_hab': 'rpls_s_log_hab',
     'rpls_type_construction': 'rpls_type_construction',
     'usage_principal_bdnb_open': 'usage_principal_bdnb_open',
-    'zone_inondable': 'zone_inondable',
     'geom': 'MULTIPOLYGON',
 }
 
@@ -512,4 +510,37 @@ bati_overpass_mapping = {
     'geom': 'MULTIPOLYGON',
     'amenity': 'amenity',
     'school_fr': 'school:FR'
+}
+
+class zone_inondable(models.Model):
+    id_map = models.FloatField()
+    id_zone = models.CharField(max_length=255, primary_key=True)
+    id_gaspar = models.CharField(max_length=255, null=True, blank=True)
+    nom = models.CharField(max_length=255, null=True, blank=True)
+    codezone = models.CharField(max_length=255, null=True, blank=True)
+    typereg = models.CharField(max_length=255, null=True, blank=True)
+    soumisalea = models.CharField(max_length=255, null=True, blank=True)
+    nomfic = models.CharField(max_length=255, null=True, blank=True)
+    urlfic = models.CharField(max_length=255, null=True, blank=True)
+    srce_geom = models.CharField(max_length=255, null=True, blank=True)
+    srce_annee = models.CharField(max_length=255, null=True, blank=True)
+    precision = models.CharField(max_length=255, null=True, blank=True)
+    geom = models.MultiPolygonField(srid=2154)
+
+
+# Auto-generated `LayerMapping` dictionary for zone_inondable model
+zone_inondable_mapping = {
+    'id_map': 'id_map',
+    'id_zone': 'id_zone',
+    'id_gaspar': 'id_gaspar',
+    'nom': 'nom',
+    'codezone': 'codezone',
+    'typereg': 'typereg',
+    'soumisalea': 'soumisalea',
+    'nomfic': 'nomfic',
+    'urlfic': 'urlfic',
+    'srce_geom': 'srce_geom',
+    'srce_annee': 'srce_annee',
+    'precision': 'precision',
+    'geom': 'MULTIPOLYGON',
 }
