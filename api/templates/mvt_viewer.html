@@ -348,7 +348,7 @@
                 minzoom: 0,
                 maxzoom: 18
             });
-            map.addSource('zone_inondable_layer', {
+            map.addSource('zone_inondable_violette_layer', {
                 type: 'vector',
                 tiles: [zoneInondableTileUrl],
                 minzoom: 0,
@@ -357,8 +357,8 @@
             map.addLayer({
                 'id': 'ground-line',
                 'type': 'line',
-                'source': 'zone_inondable_layer',
-                'source-layer': 'zone_inondable_layer',
+                'source': 'zone_inondable_violette_layer',
+                'source-layer': 'zone_inondable_violette_layer',
                 'paint': {
                     'line-color': 'rgba(9, 179, 32, 1)',
                     'line-width': 2
@@ -368,8 +368,8 @@
             map.addLayer({
                 'id': 'ground-grip-fill',
                 'type': 'fill',
-                'source': 'zone_inondable_layer',
-                'source-layer': 'zone_inondable_layer',
+                'source': 'zone_inondable_violette_layer',
+                'source-layer': 'zone_inondable_violette_layer',
                 'paint': {
                     'fill-color': [
                         'case',
