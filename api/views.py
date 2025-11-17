@@ -52,6 +52,38 @@ class ZoneInondable(VectorLayer):
     srid = 2154
 
 
+class ZoneInondableBleuFonce(VectorLayer):
+    id = "zone_inondable_bleu_fonce_layer"
+    geometry_field = "geom"
+    queryset = zone_inondable.objects.filter(nom='BLEU FONCE')
+    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
+    srid = 2154
+
+
+class ZoneInondableRouge(VectorLayer):
+    id = "zone_inondable_rouge_layer"
+    geometry_field = "geom"
+    queryset = zone_inondable.objects.filter(nom='ROUGE')
+    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
+    srid = 2154
+
+
+class ZoneInondableViolette(VectorLayer):
+    id = "zone_inondable_violette_layer"
+    geometry_field = "geom"
+    queryset = zone_inondable.objects.filter(nom='VIOLETTE')
+    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
+    srid = 2154
+
+
+class ZoneInondableBleuClair(VectorLayer):
+    id = "zone_inondable_bleu_clair_layer"
+    geometry_field = "geom"
+    queryset = zone_inondable.objects.filter(nom='BLEU CLAIR')
+    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
+    srid = 2154
+
+
 class BatiMarseillesMVTView(MVTView):
     """
     Vue MVT pour les bâtiments de Marseille.
@@ -76,7 +108,7 @@ class ZoneInondableMVTView(MVTView):
     Endpoints:
         GET /api/tiles/batiments/ppri/{z}/{x}/{y}.pbf
     """
-    layer_classes = [ZoneInondable]
+    layer_classes = [ZoneInondable, ZoneInondableBleuFonce, ZoneInondableRouge, ZoneInondableViolette, ZoneInondableBleuClair]
 
 
 def mvt_viewer(request):
