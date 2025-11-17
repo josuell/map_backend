@@ -512,10 +512,12 @@ bati_overpass_mapping = {
     'school_fr': 'school:FR'
 }
 
+
 class zone_inondable(models.Model):
-    id_map = models.FloatField()
-    id_zone = models.CharField(max_length=255, primary_key=True)
-    id_gaspar = models.CharField(max_length=255, null=True, blank=True)
+    fid = models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='FID')
+    id_map = models.FloatField(null=True, blank=True)
+    id_zone = models.CharField(max_length=255, null=True, blank=True)
+    id_gaspar = models.CharField(null=True, max_length=255, blank=True)
     nom = models.CharField(max_length=255, null=True, blank=True)
     codezone = models.CharField(max_length=255, null=True, blank=True)
     typereg = models.CharField(max_length=255, null=True, blank=True)
@@ -526,6 +528,9 @@ class zone_inondable(models.Model):
     srce_annee = models.CharField(max_length=255, null=True, blank=True)
     precision = models.CharField(max_length=255, null=True, blank=True)
     geom = models.MultiPolygonField(srid=2154)
+
+    class Meta:
+        db_table = 'api_zone_inondable'
 
 
 # Auto-generated `LayerMapping` dictionary for zone_inondable model

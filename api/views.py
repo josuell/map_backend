@@ -1,6 +1,6 @@
 from vectortiles.views import MVTView
 from django.shortcuts import render
-from api.models import bati_marseille, bati_overpass
+from api.models import bati_marseille, bati_overpass, zone_inondable
 from vectortiles import VectorLayer
 
 
@@ -8,7 +8,7 @@ class BatiMarseillesLayer(VectorLayer):
     id = "bati_marseille_layer"
     model = bati_marseille
     geometry_field = "geom"
-    tile_fields = ('id', 'usage_principal_bdnb_open', 'argiles_alea', 'ffo_bat_mat_toit_txt', 'ffo_bat_nb_niveau', 'zone_inondable')
+    tile_fields = ('id', 'usage_principal_bdnb_open', 'argiles_alea', 'ffo_bat_mat_toit_txt', 'ffo_bat_nb_niveau')
     srid = 2154
 
 
@@ -44,6 +44,14 @@ class BatiHealthcare(VectorLayer):
     srid = 2154
 
 
+class ZoneInondable(VectorLayer):
+    id = "zone_inondable_layer"
+    geometry_field = "geom"
+    model = zone_inondable
+    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
+    srid = 2154
+
+
 class BatiMarseillesMVTView(MVTView):
     """
     Vue MVT pour les bâtiments de Marseille.
@@ -60,6 +68,15 @@ class BatiOverpassMVTView(MVTView):
         GET /api/tiles/batiments/overpass/{z}/{x}/{y}.pbf
     """
     layer_classes = [BatiOverpass, BatiSchools, BatiHealthcare]
+
+
+class ZoneInondableMVTView(MVTView):
+    """
+    Vue MVT pour les bâtiments Overpass.
+    Endpoints:
+        GET /api/tiles/batiments/ppri/{z}/{x}/{y}.pbf
+    """
+    layer_classes = [ZoneInondable]
 
 
 def mvt_viewer(request):
