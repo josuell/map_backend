@@ -263,6 +263,8 @@
 
         const overpassTileUrl = 'http://localhost:8000/api/tiles/batiments/overpass/{z}/{x}/{y}.pbf';
 
+         const zoneInondableTileUrl = 'http://localhost:8000/api/tiles/batiments/ppri/{z}/{x}/{y}.pbf';
+
         // Configuration de la carte avec MapLibre
         const map = new maplibregl.Map({
             container: 'map',
@@ -346,7 +348,43 @@
                 minzoom: 0,
                 maxzoom: 18
             });
-            
+            map.addSource('zone_inondable_layer', {
+                type: 'vector',
+                tiles: [zoneInondableTileUrl],
+                minzoom: 0,
+                maxzoom: 18
+            });
+            map.addLayer({
+                'id': 'ground-line',
+                'type': 'line',
+                'source': 'zone_inondable_layer',
+                'source-layer': 'zone_inondable_layer',
+                'paint': {
+                    'line-color': 'rgba(9, 179, 32, 1)',
+                    'line-width': 2
+                }
+            });
+
+            map.addLayer({
+                'id': 'ground-grip-fill',
+                'type': 'fill',
+                'source': 'zone_inondable_layer',
+                'source-layer': 'zone_inondable_layer',
+                'paint': {
+                    'fill-color': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        '#8a5506ff',
+                        'rgba(204, 158, 6, 1)'
+                    ],
+                    'fill-opacity': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        0.6,
+                        0.4
+                    ]
+                }
+            });
 
             map.addLayer({
                 'id': 'ground-line',
