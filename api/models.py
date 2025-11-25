@@ -247,7 +247,7 @@ class bati_marseille(models.Model):
         db_table = 'api_bati_marseille'
 
 
-# Auto-generated `LayerMapping` dictionary for bati_marseille model
+# Auto_generated `LayerMapping` dictionary for bati_marseille model
 bati_marseille_mapping = {
     'batiment_groupe_id': 'batiment_groupe_id',
     'code_departement_insee': 'code_departement_insee',
@@ -487,5 +487,65 @@ bati_marseille_mapping = {
     'rpls_s_log_hab': 'rpls_s_log_hab',
     'rpls_type_construction': 'rpls_type_construction',
     'usage_principal_bdnb_open': 'usage_principal_bdnb_open',
+    'geom': 'MULTIPOLYGON',
+}
+
+
+class bati_overpass(models.Model):
+    full_id = models.CharField(max_length=255, blank=True, primary_key=True)
+    addr_city = models.CharField(max_length=255, null=True, blank=True)
+    geom = models.GeometryField(srid=4326)
+    school_fr = models.CharField(max_length=255, null=True, blank=True)
+    amenity = models.CharField(max_length=255, null=True, blank=True)
+    geom = models.MultiPolygonField(srid=2154)
+
+    class Meta:
+        db_table = 'api_bati_overpass'
+
+
+# Auto_generated `LayerMapping` dictionary for bati_overpass model
+bati_overpass_mapping = {
+    'full_id': 'full_id',
+    'addr_city': 'addr:city',
+    'geom': 'MULTIPOLYGON',
+    'amenity': 'amenity',
+    'school_fr': 'school:FR'
+}
+
+
+class zone_inondable(models.Model):
+    fid = models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='FID')
+    id_map = models.FloatField(null=True, blank=True)
+    id_zone = models.CharField(max_length=255, null=True, blank=True)
+    id_gaspar = models.CharField(null=True, max_length=255, blank=True)
+    nom = models.CharField(max_length=255, null=True, blank=True)
+    codezone = models.CharField(max_length=255, null=True, blank=True)
+    typereg = models.CharField(max_length=255, null=True, blank=True)
+    soumisalea = models.CharField(max_length=255, null=True, blank=True)
+    nomfic = models.CharField(max_length=255, null=True, blank=True)
+    urlfic = models.CharField(max_length=255, null=True, blank=True)
+    srce_geom = models.CharField(max_length=255, null=True, blank=True)
+    srce_annee = models.CharField(max_length=255, null=True, blank=True)
+    precision = models.CharField(max_length=255, null=True, blank=True)
+    geom = models.MultiPolygonField(srid=2154)
+
+    class Meta:
+        db_table = 'api_zone_inondable'
+
+
+# Auto-generated `LayerMapping` dictionary for zone_inondable model
+zone_inondable_mapping = {
+    'id_map': 'id_map',
+    'id_zone': 'id_zone',
+    'id_gaspar': 'id_gaspar',
+    'nom': 'nom',
+    'codezone': 'codezone',
+    'typereg': 'typereg',
+    'soumisalea': 'soumisalea',
+    'nomfic': 'nomfic',
+    'urlfic': 'urlfic',
+    'srce_geom': 'srce_geom',
+    'srce_annee': 'srce_annee',
+    'precision': 'precision',
     'geom': 'MULTIPOLYGON',
 }
