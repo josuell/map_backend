@@ -2,6 +2,7 @@ asgiref==3.10.0
 attrs==25.4.0
 click==8.3.0
 Django==5.0
+python-decouple==3.8
 django-cors-headers==4.9.0
 django-filter==25.1
 django-vectortiles==1.0.2
