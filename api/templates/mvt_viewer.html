@@ -336,61 +336,21 @@
                 minzoom: 0,
                 maxzoom: 18
             });
-            map.addSource('bati_schools_layer', {
+            map.addSource('bati_college_layer', {
                 type: 'vector',
                 tiles: [overpassTileUrl],
                 minzoom: 0,
                 maxzoom: 18
             });
-            map.addSource('bati_healthcare_layer', {
-                type: 'vector',
-                tiles: [overpassTileUrl],
-                minzoom: 0,
-                maxzoom: 18
-            });
-            map.addSource('zone_inondable_violette_layer', {
-                type: 'vector',
-                tiles: [zoneInondableTileUrl],
-                minzoom: 0,
-                maxzoom: 18
-            });
-            map.addLayer({
-                'id': 'ground-line',
-                'type': 'line',
-                'source': 'zone_inondable_violette_layer',
-                'source-layer': 'zone_inondable_violette_layer',
-                'paint': {
-                    'line-color': 'rgba(9, 179, 32, 1)',
-                    'line-width': 2
-                }
-            });
+            
 
-            map.addLayer({
-                'id': 'ground-grip-fill',
-                'type': 'fill',
-                'source': 'zone_inondable_violette_layer',
-                'source-layer': 'zone_inondable_violette_layer',
-                'paint': {
-                    'fill-color': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        '#8a5506ff',
-                        'rgba(204, 158, 6, 1)'
-                    ],
-                    'fill-opacity': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        0.6,
-                        0.4
-                    ]
-                }
-            });
+          
 
             map.addLayer({
                 'id': 'ground-line',
                 'type': 'line',
-                'source': 'bati_schools_layer',
-                'source-layer': 'bati_schools_layer',
+                'source': 'bati_college_layer',
+                'source-layer': 'bati_college_layer',
                 'paint': {
                     'line-color': 'rgba(192, 148, 25, 1)',
                     'line-width': 2
@@ -400,8 +360,8 @@
             map.addLayer({
                 'id': 'ground-grip-fill',
                 'type': 'fill',
-                'source': 'bati_schools_layer',
-                'source-layer': 'bati_schools_layer',
+                'source': 'bati_college_layer',
+                'source-layer': 'bati_college_layer',
                 'paint': {
                     'fill-color': [
                         'case',
@@ -418,37 +378,7 @@
                 }
             });
 
-            map.addLayer({
-                'id': 'batiments-line',
-                'type': 'line',
-                'source': 'bati_marseille_layer',
-                'source-layer': 'bati_marseille_layer',
-                'paint': {
-                    'line-color': '#088',
-                    'line-width': 2
-                }
-            });
-
-            map.addLayer({
-                'id': 'ground-grip-fill',
-                'type': 'fill',
-                'source': 'bati_marseille_layer',
-                'source-layer': 'bati_marseille_layer',
-                'paint': {
-                    'fill-color': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        '#088',
-                        '#088'
-                    ],
-                    'fill-opacity': [
-                        'case',
-                        ['boolean', ['feature-state', 'hover'], false],
-                        0.6,
-                        0.4
-                    ]
-                }
-            });
+            
 
 
             // Gestion du survol
