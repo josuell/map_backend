@@ -3,6 +3,7 @@ from api.models import bati_marseille, bati_overpass, zone_inondable
 from vectortiles import VectorLayer
 from django.db.models import Q
 
+
 class BatiMarseillesLayer(VectorLayer):
     id = "bati_marseille_layer"
     model = bati_marseille
@@ -34,10 +35,11 @@ class BatiSchools(VectorLayer):
     tile_fields = ('full_id', 'amenity')
     srid = 2154
 
+
 class BatiCollege(VectorLayer):
     id = "bati_college_layer"
     geometry_field = "geom"
-    queryset = bati_overpass.objects.filter( Q(amenity='college') | Q(school_fr='collège'))
+    queryset = bati_overpass.objects.filter(Q(amenity='college') | Q(school_fr='collège'))
     tile_fields = ('full_id', 'amenity')
     srid = 2154
 
@@ -56,6 +58,7 @@ class BatiHospital(VectorLayer):
     queryset = bati_overpass.objects.filter(amenity='hospital')
     tile_fields = ('full_id', 'amenity')
     srid = 2154
+
 
 class BatiHealthcare(VectorLayer):
     id = "bati_healthcare_layer"
@@ -103,4 +106,3 @@ class ZoneInondableBleuClair(VectorLayer):
     queryset = zone_inondable.objects.filter(nom='BLEU CLAIR')
     tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
     srid = 2154
-
