@@ -1,5 +1,5 @@
 
-from api.models import bati_marseille, bati_overpass, zone_inondable
+from api.models import bati_marseille, bati_overpass, zone_inondable, railway_station
 from vectortiles import VectorLayer
 from django.db.models import Q
 
@@ -105,4 +105,12 @@ class ZoneInondableBleuClair(VectorLayer):
     geometry_field = "geom"
     queryset = zone_inondable.objects.filter(nom='BLEU CLAIR')
     tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
+    srid = 2154
+
+
+class RailwayStation(VectorLayer):
+    id = "railway_station_layer"
+    geometry_field = "geom"
+    model = railway_station
+    tile_fields = ('fid', 'railway', 'subway', 'station', 'entrance')
     srid = 2154

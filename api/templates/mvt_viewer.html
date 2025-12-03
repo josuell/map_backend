@@ -263,7 +263,9 @@
 
         const overpassTileUrl = 'http://localhost:8000/api/tiles/batiments/overpass/{z}/{x}/{y}.pbf';
 
-         const zoneInondableTileUrl = 'http://localhost:8000/api/tiles/batiments/ppri/{z}/{x}/{y}.pbf';
+        const zoneInondableTileUrl = 'http://localhost:8000/api/tiles/batiments/ppri/{z}/{x}/{y}.pbf';
+
+        const railwayStationsTileUrl = 'http://localhost:8000/api/tiles/railway_stations/{z}/{x}/{y}.pbf';
 
         // Configuration de la carte avec MapLibre
         const map = new maplibregl.Map({
@@ -336,9 +338,9 @@
                 minzoom: 0,
                 maxzoom: 18
             });
-            map.addSource('bati_college_layer', {
+            map.addSource('railway_station_layer', {
                 type: 'vector',
-                tiles: [overpassTileUrl],
+                tiles: [railwayStationsTileUrl],
                 minzoom: 0,
                 maxzoom: 18
             });
@@ -349,10 +351,10 @@
             map.addLayer({
                 'id': 'ground-line',
                 'type': 'line',
-                'source': 'bati_college_layer',
-                'source-layer': 'bati_college_layer',
+                'source': 'railway_station_layer',
+                'source-layer': 'railway_station_layer',
                 'paint': {
-                    'line-color': 'rgba(192, 148, 25, 1)',
+                    'line-color': 'rgba(136, 7, 7, 1)',
                     'line-width': 2
                 }
             });
@@ -360,14 +362,14 @@
             map.addLayer({
                 'id': 'ground-grip-fill',
                 'type': 'fill',
-                'source': 'bati_college_layer',
-                'source-layer': 'bati_college_layer',
+                'source': 'railway_station_layer',
+                'source-layer': 'railway_station_layer',
                 'paint': {
                     'fill-color': [
                         'case',
                         ['boolean', ['feature-state', 'hover'], false],
-                        '#8a5506ff',
-                        'rgba(204, 158, 6, 1)'
+                        '#800c0cff',
+                        'rgba(75, 3, 15, 1)'
                     ],
                     'fill-opacity': [
                         'case',

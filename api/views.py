@@ -14,6 +14,7 @@ from api.layers.layers import (
     ZoneInondableRouge,
     ZoneInondableViolette,
     ZoneInondableBleuClair,
+    RailwayStation
 )
 
 
@@ -42,6 +43,15 @@ class ZoneInondableMVTView(MVTView):
         GET /api/tiles/batiments/ppri/{z}/{x}/{y}.pbf
     """
     layer_classes = [ZoneInondable, ZoneInondableBleuFonce, ZoneInondableRouge, ZoneInondableViolette, ZoneInondableBleuClair]
+
+
+class RailwayStationMVTView(MVTView):
+    """
+    Vue MVT pour les gares ferroviaires.
+    Endpoints:
+        GET /api/tiles/railway_stations/{z}/{x}/{y}.pbf
+    """
+    layer_classes = [RailwayStation]
 
 
 def mvt_viewer(request):
