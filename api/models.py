@@ -549,3 +549,27 @@ zone_inondable_mapping = {
     'precision': 'precision',
     'geom': 'MULTIPOLYGON',
 }
+
+
+class railway_station(models.Model):
+    fid = models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='FID')
+    railway = models.CharField(max_length=255, null=True, blank=True)
+    subway = models.CharField(max_length=255, null=True, blank=True)
+    station = models.CharField(max_length=255, null=True, blank=True)
+    entrance = models.CharField(max_length=255, null=True, blank=True)
+    official_name = models.CharField(max_length=255, null=True, blank=True)
+    geom = models.PointField(srid=2154)
+
+    class Meta:
+        db_table = 'api_railway_station'
+
+
+# Auto-generated `LayerMapping` dictionary for railway_station model
+railway_station_mapping = {
+    'railway': 'railway',
+    'subway': 'subway',
+    'station': 'station',
+    'entrance': 'entrance',
+    'official_name': 'official_name',
+    'geom': 'POINT',
+}

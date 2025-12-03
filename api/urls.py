@@ -1,5 +1,5 @@
 from django.urls import path
-from api.views import BatiMarseillesMVTView, mvt_viewer, BatiOverpassMVTView, ZoneInondableMVTView
+from api.views import BatiMarseillesMVTView, mvt_viewer, BatiOverpassMVTView, ZoneInondableMVTView, RailwayStationMVTView
 
 urlpatterns = [
     # Endpoint MVT principal
@@ -17,6 +17,11 @@ urlpatterns = [
         'tiles/batiments/ppri/<int:z>/<int:x>/<int:y>.pbf',
         ZoneInondableMVTView.as_view(),
         name='zone-inondable-mvt'
+    ),
+    path(
+        'tiles/railway_stations/<int:z>/<int:x>/<int:y>.pbf',
+        RailwayStationMVTView.as_view(),
+        name='railway-station-mvt'
     ),
     path('viewer/', mvt_viewer, name='mvt-viewer'),
 ]
