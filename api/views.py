@@ -106,6 +106,6 @@ class SearchAddressAPIView(APIView):
                     "postcode": postcode,
                     "city": city,
                 })
-        except Exception as e:
+        except Exception:
             return []
         return results
