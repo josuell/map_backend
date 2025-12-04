@@ -74,7 +74,6 @@ class SearchAddressAPIView(APIView):
     def post(self, request):
         try:
             query = request.data.get("q", "").strip()
-            print("QUERY", query)
             if not query:
                 return Response([], status=status.HTTP_200_OK)
             api_results = self.search_api_adresse(query)
@@ -87,7 +86,6 @@ class SearchAddressAPIView(APIView):
         try:
             response = requests.get("https://data.geopf.fr/geocodage/search/",
                                     params={"q": query, "limit": limit, "citycode": "13055"}, timeout=5)
-            print("API RESPONSE", response)
             if response.status_code != 200:
                 return []
             data = response.json()
@@ -109,6 +107,5 @@ class SearchAddressAPIView(APIView):
                     "city": city,
                 })
         except Exception as e:
-            print("ERROR calling geocoding API:", e)
             return []
         return results
