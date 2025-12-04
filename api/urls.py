@@ -25,5 +25,5 @@ urlpatterns = [
         name='railway-station-mvt'
     ),
     path('viewer/', mvt_viewer, name='mvt-viewer'),
-    path('search-uf', SearchAddressAPIView.as_view(), name='search_uf'),
+    path('search-uf', SearchAddressAPIView.as_view(), name='search-uf'),
 ]
