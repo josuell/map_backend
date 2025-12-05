@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-&9vyr)$mdui++-jdf8r+@liwt!rb&jn^=rlak7%ofebw+3t=$u
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["chutt.backend.preprod.futurmap.net","chutt.preprod.futurmap.net"]
 
 
 # Application definition
