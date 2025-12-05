@@ -1,87 +1,25 @@
+import requests
 from vectortiles.views import MVTView
 from django.shortcuts import render
-from api.models import bati_marseille, bati_overpass, zone_inondable
-from vectortiles import VectorLayer
-
-
-class BatiMarseillesLayer(VectorLayer):
-    id = "bati_marseille_layer"
-    model = bati_marseille
-    geometry_field = "geom"
-    tile_fields = ('id', 'usage_principal_bdnb_open', 'argiles_alea', 'ffo_bat_mat_toit_txt', 'ffo_bat_nb_niveau')
-    srid = 2154
-
-
-class GroundGrip(VectorLayer):
-    id = "ground_grip_layer"
-    queryset = bati_marseille.objects.filter(fiabilite_emprise_sol='BONNE')
-    geometry_field = "geom"
-    tile_fields = ('id', 'usage_principal_bdnb_open', 'fiabilite_emprise_sol')
-    srid = 2154
-
-
-class BatiOverpass(VectorLayer):
-    id = "bati_overpass_layer"
-    geometry_field = "geom"
-    model = bati_overpass
-    tile_fields = ('full_id', 'amenity')
-    srid = 2154
-
-
-class BatiSchools(VectorLayer):
-    id = "bati_schools_layer"
-    geometry_field = "geom"
-    queryset = bati_overpass.objects.filter(amenity='school')
-    tile_fields = ('full_id', 'amenity')
-    srid = 2154
-
-
-class BatiHealthcare(VectorLayer):
-    id = "bati_healthcare_layer"
-    geometry_field = "geom"
-    queryset = bati_overpass.objects.filter(amenity__in=['hospital', 'clinic', 'doctors', 'pharmacy'])
-    tile_fields = ('full_id', 'amenity')
-    srid = 2154
-
-
-class ZoneInondable(VectorLayer):
-    id = "zone_inondable_layer"
-    geometry_field = "geom"
-    model = zone_inondable
-    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
-    srid = 2154
-
-
-class ZoneInondableBleuFonce(VectorLayer):
-    id = "zone_inondable_bleu_fonce_layer"
-    geometry_field = "geom"
-    queryset = zone_inondable.objects.filter(nom='BLEU FONCE')
-    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
-    srid = 2154
-
-
-class ZoneInondableRouge(VectorLayer):
-    id = "zone_inondable_rouge_layer"
-    geometry_field = "geom"
-    queryset = zone_inondable.objects.filter(nom='ROUGE')
-    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
-    srid = 2154
-
-
-class ZoneInondableViolette(VectorLayer):
-    id = "zone_inondable_violette_layer"
-    geometry_field = "geom"
-    queryset = zone_inondable.objects.filter(nom='VIOLETTE')
-    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
-    srid = 2154
-
-
-class ZoneInondableBleuClair(VectorLayer):
-    id = "zone_inondable_bleu_clair_layer"
-    geometry_field = "geom"
-    queryset = zone_inondable.objects.filter(nom='BLEU CLAIR')
-    tile_fields = ('id_map', 'id_zone', 'nom', 'codezone', 'srce_geom', 'srce_annee')
-    srid = 2154
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from api.layers.layers import (
+    BatiMarseillesLayer,
+    GroundGrip,
+    BatiOverpass,
+    BatiSchools,
+    BatiHealthcare,
+    BatiCollege,
+    BatiLycee,
+    BatiHospital,
+    ZoneInondable,
+    ZoneInondableBleuFonce,
+    ZoneInondableRouge,
+    ZoneInondableViolette,
+    ZoneInondableBleuClair,
+    RailwayStation
+)
 
 
 class BatiMarseillesMVTView(MVTView):
@@ -99,7 +37,7 @@ class BatiOverpassMVTView(MVTView):
     Endpoints:
         GET /api/tiles/batiments/overpass/{z}/{x}/{y}.pbf
     """
-    layer_classes = [BatiOverpass, BatiSchools, BatiHealthcare]
+    layer_classes = [BatiOverpass, BatiSchools, BatiHealthcare, BatiCollege, BatiLycee, BatiHospital]
 
 
 class ZoneInondableMVTView(MVTView):
@@ -111,6 +49,15 @@ class ZoneInondableMVTView(MVTView):
     layer_classes = [ZoneInondable, ZoneInondableBleuFonce, ZoneInondableRouge, ZoneInondableViolette, ZoneInondableBleuClair]
 
 
+class RailwayStationMVTView(MVTView):
+    """
+    Vue MVT pour les gares ferroviaires.
+    Endpoints:
+        GET /api/tiles/railway_stations/{z}/{x}/{y}.pbf
+    """
+    layer_classes = [RailwayStation]
+
+
 def mvt_viewer(request):
     """
     Vue pour le visualiseur de tuiles vectorielles.
@@ -119,3 +66,46 @@ def mvt_viewer(request):
         'tile_url': request.build_absolute_uri('/api/tiles/batiments/{z}/{x}/{y}.pbf'),
     }
     return render(request, 'mvt_viewer.html', context)
+
+
+class SearchAddressAPIView(APIView):
+    """ API view to search for addresses using external geocoding services. Endpoints: POST /api/search-address """
+
+    def post(self, request):
+        try:
+            query = request.data.get("q", "").strip()
+            if not query:
+                return Response([], status=status.HTTP_200_OK)
+            api_results = self.search_api_adresse(query)
+            return Response(api_results, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    def search_api_adresse(self, query, limit=40):
+        results = []
+        try:
+            response = requests.get("https://data.geopf.fr/geocodage/search/",
+                                    params={"q": query, "limit": limit, "citycode": "13055"}, timeout=5)
+            if response.status_code != 200:
+                return []
+            data = response.json()
+            for feature in data.get("features", []):
+                geom = feature.get("geometry", {})
+                coords = geom.get("coordinates", [None, None])
+                props = feature.get("properties", {})
+                city = props.get("city", "")
+                citycode = props.get("citycode", "")
+                postcode = props.get("postcode", "")
+                if citycode == "13055":
+                    continue
+                results.append({
+                    "address": props.get("label"),
+                    "latitude": coords[1],
+                    "longitude": coords[0],
+                    "type": props.get("type"),
+                    "postcode": postcode,
+                    "city": city,
+                })
+        except Exception:
+            return []
+        return results
