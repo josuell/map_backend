@@ -11,7 +11,6 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
 from pathlib import Path
-from decouple import config, Csv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,12 +20,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY', default='django-insecure-&9vyr)$mdui++-jdf8r+@liwt!rb&jn^=rlak7%ofebw+3t=$u')
+SECRET_KEY = 'django-insecure-&9vyr)$mdui++-jdf8r+@liwt!rb&jn^=rlak7%ofebw+3t=$u'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=True, cast=bool)
+DEBUG = True
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='', cast=Csv())
+ALLOWED_HOSTS = ["localhost", "chutt.backend.preprod.futurmap.net", "chutt.preprod.futurmap.net"]
 
 
 # Application definition
@@ -85,12 +84,12 @@ WSGI_APPLICATION = 'chutt_project.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        'NAME': config('POSTGRES_DB', default='chutt_db'),
-        'USER': config('POSTGRES_USER', default='postgres'),
-        'PASSWORD': config('POSTGRES_PASSWORD', default='postgres'),
-        'HOST': config('POSTGRES_HOST', default='chutt_db'),
-        'PORT': config('POSTGRES_PORT', default='5432'),
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',  # Important !
+        'NAME': 'chutt_db',
+        'USER': 'postgres',
+        'PASSWORD': 'postgres',
+        'HOST': 'chutt_db',
+        'PORT': '5432',
     }
 }
 
